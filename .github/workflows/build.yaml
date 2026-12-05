@@ -25,6 +25,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Release-please pull requests (a `release-please--` branch of this repository, opened by the
+  # release App, user id 248313786) only bump the version and write the changelog, and every
+  # suite below already ran on the commits being released, so those jobs skip on them. A
+  # skipped job satisfies a required check, so the pull request stays mergeable.
+  # `check` still runs: it compiles the crate at the new version, and with Dependency Review
+  # it is what still guards the version bump and its Cargo.lock entry.
   check:
     name: Check
     runs-on: ubuntu-latest
@@ -42,6 +48,10 @@ jobs:
 
   test:
     name: Test
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -70,9 +80,12 @@ jobs:
     # Safe only because a stack merges bottom-up: each pull request becomes the lowest before it
     # can merge, and landing the one below rebases it, a push that runs this job again.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     timeout-minutes: 30
     permissions:
       contents: read # Required to checkout the code
@@ -92,6 +105,10 @@ jobs:
 
   clippy:
     name: Clippy
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -111,6 +128,10 @@ jobs:
 
   doc:
     name: Doc
+    if: >-
+      ${{ !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -152,9 +173,12 @@ jobs:
     needs: [ check, doc ]
     # Stack tier: same condition and reason as `coverage`.
     if: >-
-      github.event.pull_request.stack == null
+      (github.event.pull_request.stack == null
       || github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
-      || github.event.pull_request.stack.position == github.event.pull_request.stack.size
+      || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
+      && !(startsWith(github.head_ref, 'release-please--')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.id == 248313786)
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}-docker
       cancel-in-progress: true
