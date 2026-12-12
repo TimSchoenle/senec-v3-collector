@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.29](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.28...v1.1.29) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#357](https://github.com/TimSchoenle/senec-v3-collector/issues/357)) ([8f2a369](https://github.com/TimSchoenle/senec-v3-collector/commit/8f2a36974fb6797f078a4d39a09f63ca13f91541))
+* **deps:** update rust crate serde to v1.0.230 ([#365](https://github.com/TimSchoenle/senec-v3-collector/issues/365)) ([c9f9072](https://github.com/TimSchoenle/senec-v3-collector/commit/c9f9072adab1697f1f10da74d2059402e8d6f8e6))
+* **deps:** update rust crate serde_json to v1.0.157 [security] ([#358](https://github.com/TimSchoenle/senec-v3-collector/issues/358)) ([9b1924e](https://github.com/TimSchoenle/senec-v3-collector/commit/9b1924eac896821383a99b6ed9a6910ac0d5160b))
+
 ## [1.1.28](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.27...v1.1.28) (2026-12-03)
 
 
