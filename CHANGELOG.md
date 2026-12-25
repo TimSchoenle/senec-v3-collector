@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.30](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.29...v1.1.30) (2026-12-24)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#375](https://github.com/TimSchoenle/senec-v3-collector/issues/375)) ([5ca1560](https://github.com/TimSchoenle/senec-v3-collector/commit/5ca1560b2cbb35530f0868663e67902017249aa8))
+* **deps:** update tokio-tracing monorepo ([#371](https://github.com/TimSchoenle/senec-v3-collector/issues/371)) ([0706ec3](https://github.com/TimSchoenle/senec-v3-collector/commit/0706ec3e23b4eb01232c83f7f52735d05f12eabb))
+
 ## [1.1.29](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.28...v1.1.29) (2026-12-14)
 
 
