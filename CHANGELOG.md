@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.31](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.30...v1.1.31) (2027-01-02)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#382](https://github.com/TimSchoenle/senec-v3-collector/issues/382)) ([48a8a4c](https://github.com/TimSchoenle/senec-v3-collector/commit/48a8a4c474259abf7932d4e6d2a8c4c573d2c8b0))
+* **deps:** update rust crate reqwest to v0.13.6 ([#383](https://github.com/TimSchoenle/senec-v3-collector/issues/383)) ([b693fed](https://github.com/TimSchoenle/senec-v3-collector/commit/b693fedd0bc92ebc6c16325a73711a3128cd78a3))
+* **deps:** update rust to v1.101.0 ([#379](https://github.com/TimSchoenle/senec-v3-collector/issues/379)) ([84232f3](https://github.com/TimSchoenle/senec-v3-collector/commit/84232f3b0252af99212dbec208aeb055d98ac298))
+
 ## [1.1.30](https://github.com/TimSchoenle/senec-v3-collector/compare/v1.1.29...v1.1.30) (2026-12-24)
 
 
